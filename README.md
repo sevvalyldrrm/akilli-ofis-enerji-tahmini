@@ -13,7 +13,9 @@ tesis operasyonu açısından yorumlayan bir analiz projesi (AkademiQ ödevi).
 - **Lisans:** CC BY 4.0
 - **Atıf:** Candanedo, L. (2017). *Appliances Energy Prediction* [Dataset]. UCI Machine Learning Repository.
 - **Kullanılan dosya:** `energydata_complete.csv`
-- **İndirme tarihi:** _(veri indirildiğinde `data/raw/DOWNLOAD_INFO.txt` dosyasına otomatik yazılır)_
+- **İndirme tarihi:** 2026-12-04 (UTC) — ayrıntı `data/raw/DOWNLOAD_INFO.txt`
+- **SHA-256:** `2820bf712ad0275cb18b85a05250926100d8e65ebb9f4d2d016ca91ea152a25d`
+  (`python -m src.download_data` her çalıştığında dosyayı bu özete karşı doğrular)
 
 Ham veri GitHub'a yüklenmez. İndirmek için:
 
@@ -33,7 +35,9 @@ akilli-ofis-enerji-tahmini/
 ├── notebooks/          # analiz notebook'ları (sırayla çalıştırılır)
 ├── reports/
 │   └── figures/        # rapor görselleri
+├── reports/tables/     # deney ve metrik tabloları
 ├── src/                # yeniden kullanılabilir kod
+├── tests/              # sızıntı ve bölme testleri
 ├── requirements.txt
 └── README.md
 ```
@@ -43,8 +47,9 @@ akilli-ofis-enerji-tahmini/
 ```bash
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-python -m src.download_data
+pip install -r requirements.txt      # birebir sürümler için: requirements-lock.txt
+python -m src.download_data         # indirir + SHA-256 doğrular
+pytest                              # sızıntı / bölme testleri
 ```
 
 Notebook'lar `notebooks/` altında numara sırasıyla çalıştırılır.
