@@ -1,0 +1,12 @@
+,kayit_sayisi,oran_%
+Appliances <= 0 Wh (sıfır/negatif enerji),0,0.0
+lights < 0 Wh,0,0.0
+Appliances > 1000 Wh / 10 dk (> 6 kW ort. güç),2,0.01
+Appliances 10 Wh katı değil (çözünürlük),0,0.0
+İç sıcaklık 10 °C altı veya 35 °C üstü,0,0.0
+Dış sıcaklık (T_out) -25 °C altı veya 40 °C üstü,0,0.0
+Bağıl nem 0-100 % dışında,0,0.0
+RH_6 <= 1 % (dış nem sensörü alt sınırda),1452,7.36
+RH_6 >= 99.9 % (dış nem sensörü üst sınırda),751,3.81
+Çiy noktası > dış sıcaklık (fiziksel çelişki),0,0.0
+Basınç 700-800 mmHg dışında,0,0.0

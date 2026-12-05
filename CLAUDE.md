@@ -64,7 +64,7 @@ kapsaması, model hataları; ayrıca actual-vs-predicted, zaman içinde hata, ha
 - [x] Proje iskeleti
 - [x] Veri indirme + SHA-256 doğrulama (UCI ile bayt bayt aynı) + adım 0 altyapı
 - [ ] GitHub (public repo: `akilli-ofis-enerji-tahmini`) — push kullanıcı onayıyla
-- [ ] 01 veri kalitesi
+- [x] 01 veri kalitesi (136 geçerli gün; RH_6/T6 ve rv1/rv2 modelden dışlandı)
 - [ ] 02 günlük tablo + özellikler + leakage testi
 - [ ] 03 EDA
 - [ ] 04 modelleme + deney tablosu
