@@ -1,5 +1,5 @@
 ,dtype,eksik,tekil_deger
-date,datetime64[us],0,19735
+date,datetime64[ns],0,19735
 Appliances,int64,0,92
 lights,int64,0,8
 T1,float64,0,722

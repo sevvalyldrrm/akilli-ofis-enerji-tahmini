@@ -1,0 +1,4 @@
+,gun,baslangic,bitis,kullanim,oran_%
+eğitim,88,2016-01-19,2016-04-15,model eğitimi,68.2
+doğrulama,21,2016-04-16,2016-05-06,hold-out doğrulama + CV'nin son katları,16.3
+final test,20,2016-05-07,2016-05-26,"yalnızca 05'te, tek sefer",15.5

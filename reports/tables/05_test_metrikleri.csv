@@ -1,0 +1,6 @@
+,MAE,RMSE,WAPE_%,ortalama_hata,MAE_yuksek_gun,hata_yuksek_gun,n_yuksek_gun,MAE_dusuk_gun,hata_dusuk_gun,n_dusuk_gun,MAE_iyilesme_vs_lag7_%,RMSE_iyilesme_vs_lag7_%
+Ridge (seçilen),3.47,4.28,25.37,0.69,8.14,-8.14,3.0,4.28,4.28,7.0,7.78,24.29
+Dünkü tüketim (lag_1),4.2,5.97,30.7,-0.33,12.31,-12.31,3.0,2.25,1.91,7.0,-11.61,-5.41
+Geçen haftanın aynı günü (lag_7),3.76,5.66,27.51,-0.64,9.93,-9.93,3.0,3.21,3.2,7.0,0.0,0.0
+Son 7 gün ortalaması,3.31,4.71,24.19,-0.6,10.43,-10.43,3.0,3.09,3.09,7.0,12.07,16.73
+Eğitim dönemi ortalaması (sabit),3.33,4.37,24.34,0.22,9.01,-9.01,3.0,4.0,4.0,7.0,11.53,22.85

@@ -30,7 +30,8 @@ metrikler + hata analizi + yorum %20, rapor + operasyon + yeniden üretilebilirl
 3. Lag/rolling özellikler: önce `shift(1)`, sonra `rolling(...)`. `shift(-1)` yasak.
    Leakage'ı kodla doğrulayan bir kontrol (assert/test) yazılmalı.
 4. Ablation (iş sorusu 3): (A) takvim + geçmiş tüketim, (B) A + hava, (C) B + lights.
-5. Bölme kronolojik: ~%65-70 eğitim / ~%15-20 doğrulama / ~%15-20 final test. Tarih aralıkları ve
+5. Bölme kronolojik: %68 / %16 / %16 (88/21/20 gün). Seçim: train+valid üzerinde
+   TimeSeriesSplit (5×14 gün) CV MAE; hold-out tutarlılık kontrolü. Tarih aralıkları ve
    gün sayıları raporlanır. Final test **en sonda, tek sefer**.
 6. Ön işleme (imputation, scaling) `sklearn.Pipeline` içinde, sadece eğitimde fit.
 7. Modeller: naive baseline (`lag_1` ve `lag_7`), Ridge/ElasticNet, HistGradientBoosting veya
@@ -65,8 +66,10 @@ kapsaması, model hataları; ayrıca actual-vs-predicted, zaman içinde hata, ha
 - [x] Veri indirme + SHA-256 doğrulama (UCI ile bayt bayt aynı) + adım 0 altyapı
 - [ ] GitHub (public repo: `akilli-ofis-enerji-tahmini`) — push kullanıcı onayıyla
 - [x] 01 veri kalitesi (136 geçerli gün; RH_6/T6 ve rv1/rv2 modelden dışlandı)
-- [ ] 02 günlük tablo + özellikler + leakage testi
-- [ ] 03 EDA
-- [ ] 04 modelleme + deney tablosu
-- [ ] 05 final test + hata analizi + yorum
-- [ ] Rapor
+- [x] 02 günlük tablo + özellikler + leakage testi (129 gün; month modelden çıkarıldı; 10 test)
+- [x] 03 EDA (fig04–fig10)
+- [x] 04 modelleme + deney tablosu (51 deney; seçim CV MAE ile: Ridge α=30, set A)
+- [x] 05 final test + hata analizi + yorum (test MAE 3,47 / RMSE 4,28)
+- [x] Rapor (reports/rapor.md → python -m src.build_report → rapor.html)
+- [x] Temiz ortamda yeniden üretim (requirements-lock + run_all.sh) doğrulandı
+- [ ] Kullanıcı incelemesi + commit (kullanıcı yapacak)

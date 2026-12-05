@@ -1,0 +1,7 @@
+aile,ozellik_seti,hiperparametreler,cv_MAE,cv_RMSE,val_MAE,cv_MAE_yuksek
+hgb,A_takvim_gecmis,"{""max_depth"": 3, ""learning_rate"": 0.03, ""min_samples_leaf"": 20}",3.237,4.26,2.725,7.347
+hgb,B_A_hava,"{""max_depth"": 3, ""learning_rate"": 0.03, ""min_samples_leaf"": 20}",3.567,4.562,2.817,7.326
+hgb,C_B_lights,"{""max_depth"": 3, ""learning_rate"": 0.03, ""min_samples_leaf"": 20}",3.624,4.623,2.758,7.444
+ridge,A_takvim_gecmis,"{""alpha"": 30}",3.226,4.301,2.682,7.859
+ridge,B_A_hava,"{""alpha"": 30}",3.236,4.45,2.835,8.154
+ridge,C_B_lights,"{""alpha"": 100}",3.258,4.457,2.87,8.29

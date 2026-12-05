@@ -1,0 +1,5 @@
+deney,model,ozellik_seti,hiperparametreler,cv_MAE,cv_RMSE,cv_WAPE_%,cv_ort_hata,cv_MAE_yuksek,val_MAE,val_RMSE,cv_iyilesme_vs_lag7_%,açıklanabilirlik
+B-naive_lag7,Geçen haftanın aynı günü (lag_7),—,—,4.09,5.779,29.313,0.023,7.142,2.75,3.495,0.0,tam (kural)
+B-egitim_ortalamasi,Eğitim dönemi ortalaması (sabit),—,—,3.393,4.453,24.318,-0.08,8.122,2.943,3.725,17.0,tam (sabit)
+R-A-a30,Ridge,A_takvim_gecmis,"{""alpha"": 30}",3.226,4.301,23.118,-0.181,7.859,2.682,3.462,21.1,yüksek (katsayılar)
+H-A-d3-lr0.03-l20,HistGradientBoosting,A_takvim_gecmis,"{""max_depth"": 3, ""learning_rate"": 0.03, ""min_samples_leaf"": 20}",3.237,4.26,23.195,0.003,7.347,2.725,3.338,20.9,orta (permutation)

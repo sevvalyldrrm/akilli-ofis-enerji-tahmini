@@ -1,0 +1,10 @@
+,MAE_artisi_kwh,std
+dow,0.007,0.086
+is_weekend,-0.005,0.005
+is_holiday,0.008,0.005
+lag_1,0.1,0.114
+lag_7,-0.044,0.083
+roll3_mean,-0.024,0.059
+roll7_mean,0.1,0.108
+roll7_std,0.066,0.086
+roll7_max,0.003,0.13

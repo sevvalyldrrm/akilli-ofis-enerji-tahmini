@@ -58,8 +58,15 @@ HOLIDAYS = pd.to_datetime([
 HDD_BASE_TEMP = 18.0
 
 # --- Kronolojik bölme -----------------------------------------------------
-TRAIN_FRAC = 0.70
-VALID_FRAC = 0.15
-# kalan ~0.15 -> final test
+# 129 modellenebilir günde 0.70/0.15 yuvarlama ile doğrulamayı %14,7'ye düşürüyordu;
+# 0.68/0.16 -> 88 / 21 / 20 gün (%68,2 / %16,3 / %15,5), üçü de ödev aralığında.
+TRAIN_FRAC = 0.68
+VALID_FRAC = 0.16
+# kalan ~0.16 -> final test
+
+# Hiperparametre seçimi: eğitim+doğrulama (109 gün) üzerinde genişleyen pencereli
+# TimeSeriesSplit, 5 kat × 14 gün = 70 değerlendirme günü. Final test kullanılmaz.
+CV_SPLITS = 5
+CV_TEST_SIZE = 14
 
 RANDOM_STATE = 42

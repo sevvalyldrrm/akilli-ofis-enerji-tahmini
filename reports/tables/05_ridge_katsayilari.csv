@@ -1,0 +1,16 @@
+,katsayi_kwh_per_std
+lag_1,0.64
+lag_7,0.548
+roll3_mean,-0.318
+roll7_mean,-0.736
+roll7_std,0.338
+roll7_max,-0.408
+dow_0,0.862
+dow_1,-0.378
+dow_2,-0.145
+dow_3,-0.465
+dow_4,0.174
+dow_5,0.199
+dow_6,-0.248
+is_weekend,-0.049
+is_holiday,0.113

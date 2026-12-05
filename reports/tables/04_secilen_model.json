@@ -1,0 +1,25 @@
+{
+  "deney": "R-A-a30",
+  "aile": "ridge",
+  "ozellik_seti": "A_takvim_gecmis",
+  "ozellikler": [
+    "dow",
+    "is_weekend",
+    "is_holiday",
+    "lag_1",
+    "lag_7",
+    "roll3_mean",
+    "roll7_mean",
+    "roll7_std",
+    "roll7_max"
+  ],
+  "hiperparametreler": {
+    "alpha": 30
+  },
+  "yuksek_esik_kwh": 16.3975,
+  "dusuk_esik_kwh": 11.0925,
+  "baseline": "B-naive_lag7",
+  "cv_MAE": 3.226,
+  "val_MAE": 2.682,
+  "secim_kurali": "en düşük CV MAE; 0,05 kWh içinde Ridge tercih; hold-out'ta lag_7'den iyi"
+}

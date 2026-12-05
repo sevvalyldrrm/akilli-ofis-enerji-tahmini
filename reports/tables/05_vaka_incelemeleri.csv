@@ -1,0 +1,5 @@
+vaka,tarih,gun,gercek_kwh,tahmin_kwh,hata_kwh,lag_1,lag_7,roll7_mean,en_buyuk_katkilar
+En yüksek tüketimli gün,2016-05-13,Cum,24.28,15.95,-8.33,10.4,14.51,11.6,"roll7_mean +1.42, roll7_max +0.99, roll7_std -0.56"
+En düşük tüketimli gün,2016-05-20,Cum,9.32,14.91,5.59,10.08,24.28,14.21,"lag_7 +1.26, lag_1 -0.56, roll3_mean +0.43"
+Büyük pozitif hata (fazla tahmin),2016-05-10,Sal,9.5,14.59,5.09,12.25,10.04,12.02,"roll7_mean +1.18, roll7_max +0.99, roll7_std -0.61"
+Büyük negatif hata (eksik tahmin),2016-05-26,Per,21.17,12.87,-8.3,12.08,10.08,13.78,"lag_7 -0.50, dow -0.46, lag_1 -0.27"

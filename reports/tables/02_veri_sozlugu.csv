@@ -1,0 +1,30 @@
+ozellik,grup,kaynak_kolon,formul,birim,tahmin_aninda_mevcut,kullanildigi_set
+daily_energy_kwh,Hedef,Appliances,Σ Appliances(t günü) / 1000,kWh,Hayır: tahmin edilen değer,hedef
+dow,Takvim,date,t gününün haftanın günü (0=Pzt … 6=Paz),kategori,Evet: takvimden önceden biliniyor,"A, B, C"
+is_weekend,Takvim,date,"1 eğer dow ∈ {5, 6}",0/1,Evet: takvimden önceden biliniyor,"A, B, C"
+month,Takvim,date,t gününün ayı (1–5); modelde yok: Mayıs eğitimde görülmüyor,kategori,Evet: takvimden önceden biliniyor,yalnızca EDA
+is_holiday,Takvim,date + Belçika 2016 tatil listesi,1 eğer t resmi tatil,0/1,Evet: takvimden önceden biliniyor,"A, B, C"
+lag_1,Geçmiş tüketim,Appliances,y(t-1),kWh,Evet: t-1 günü sonunda biliniyor,"A, B, C"
+lag_7,Geçmiş tüketim,Appliances,y(t-7),kWh,Evet: t-1 günü sonunda biliniyor,"A, B, C"
+roll3_mean,Geçmiş tüketim,Appliances,"ortalama[y(t-3), y(t-2), y(t-1)]",kWh,Evet: t-1 günü sonunda biliniyor,"A, B, C"
+roll7_mean,Geçmiş tüketim,Appliances,ortalama[y(t-7) … y(t-1)],kWh,Evet: t-1 günü sonunda biliniyor,"A, B, C"
+roll7_std,Geçmiş tüketim,Appliances,std[y(t-7) … y(t-1)] (n-1),kWh,Evet: t-1 günü sonunda biliniyor,"A, B, C"
+roll7_max,Geçmiş tüketim,Appliances,max[y(t-7) … y(t-1)],kWh,Evet: t-1 günü sonunda biliniyor,"A, B, C"
+t_out_mean_l1,Hava,T_out,ortalama T_out (t-1 günü),°C,Evet: t-1 günü sonunda biliniyor,"B, C"
+t_out_min_l1,Hava,T_out,min T_out (t-1 günü),°C,Evet: t-1 günü sonunda biliniyor,"B, C"
+t_out_max_l1,Hava,T_out,max T_out (t-1 günü),°C,Evet: t-1 günü sonunda biliniyor,"B, C"
+t_out_range_l1,Hava,T_out,max − min T_out (t-1 günü),°C,Evet: t-1 günü sonunda biliniyor,"B, C"
+rh_out_mean_l1,Hava,RH_out,ortalama RH_out (t-1 günü),%,Evet: t-1 günü sonunda biliniyor,"B, C"
+rh_out_std_l1,Hava,RH_out,"std RH_out (t-1 günü), nem değişkenliği",%,Evet: t-1 günü sonunda biliniyor,"B, C"
+t_in_mean_l1,Hava / iç ortam,"T1–T5, T7–T9","8 iç sensörün ortalaması, günlük ort. (t-1)",°C,Evet: t-1 günü sonunda biliniyor,"B, C"
+rh_in_mean_l1,Hava / iç ortam,"RH_1–RH_5, RH_7–RH_9","8 iç nem sensörünün ortalaması, günlük ort. (t-1)",%,Evet: t-1 günü sonunda biliniyor,"B, C"
+rh_in_std_l1,Hava / iç ortam,"RH_1–RH_5, RH_7–RH_9",iç nem ortalamasının gün içi std'si (t-1),%,Evet: t-1 günü sonunda biliniyor,"B, C"
+temp_diff_in_out_l1,Türetilmiş (fiziksel),"T_in, T_out",t_in_mean − t_out_mean (t-1),°C,Evet: t-1 günü sonunda biliniyor,"B, C"
+hdd_l1,Türetilmiş (fiziksel),T_out,"max(0, 18 − t_out_mean) (t-1)",°C·gün,Evet: t-1 günü sonunda biliniyor,"B, C"
+wind_mean_l1,Hava,Windspeed,ortalama rüzgâr hızı (t-1),m/s,Evet: t-1 günü sonunda biliniyor,"B, C"
+tdew_mean_l1,Hava,Tdewpoint,ortalama çiy noktası (t-1),°C,Evet: t-1 günü sonunda biliniyor,"B, C"
+lights_kwh_l1,Operasyon,lights,Σ lights(t-1 günü) / 1000,kWh,Evet: t-1 günü sonunda biliniyor,C
+wx_t_t_out_mean,Ek deney (oracle),T_out,ortalama T_out (t günü),°C,Hayır: yalnızca mükemmel hava tahmini varsayımı,yalnızca ek deney
+wx_t_t_out_range,Ek deney (oracle),T_out,max − min T_out (t günü),°C,Hayır: yalnızca mükemmel hava tahmini varsayımı,yalnızca ek deney
+wx_t_hdd,Ek deney (oracle),T_out,"max(0, 18 − t_out_mean) (t günü)",°C·gün,Hayır: yalnızca mükemmel hava tahmini varsayımı,yalnızca ek deney
+wx_t_rh_out_mean,Ek deney (oracle),RH_out,ortalama RH_out (t günü),%,Hayır: yalnızca mükemmel hava tahmini varsayımı,yalnızca ek deney

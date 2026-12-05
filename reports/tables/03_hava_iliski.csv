@@ -1,0 +1,5 @@
+değişken,pearson_r,p,spearman_rho,p_s
+t_out_mean,-0.01,0.91,-0.093,0.28
+t_in_mean,0.079,0.36,0.032,0.712
+rh_out_mean,0.063,0.468,0.07,0.418
+lights_kwh,0.285,0.001,0.329,0.0

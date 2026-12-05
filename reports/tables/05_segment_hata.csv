@@ -1,0 +1,5 @@
+,gun,ort_gercek_kwh,ort_tahmin_kwh,MAE,ortalama_hata,eksik_tahmin_orani_%
+düşük,7.0,9.91,14.19,4.28,4.28,0.0
+normal,10.0,13.56,14.39,1.5,0.83,40.0
+yüksek,3.0,22.91,14.77,8.14,-8.14,100.0
+tümü,20.0,13.68,14.38,3.47,0.69,35.0
