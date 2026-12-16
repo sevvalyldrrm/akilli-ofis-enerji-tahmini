@@ -1,8 +1,4 @@
-"""Hedef sızıntısı ve kronolojik bölme testleri.
-
-Çalıştırma:  pytest -v
-Ham veri yoksa (python -m src.download_data çalıştırılmadıysa) testler atlanır.
-"""
+"""Sızıntı ve bölme testleri (pytest -v). Ham veri yoksa atlanır."""
 import re
 from pathlib import Path
 
@@ -31,16 +27,11 @@ def feats(daily) -> pd.DataFrame:
     return F.build_features(daily)
 
 
-# ---------------------------------------------------------------------------
 # 1) Gelecek verisi bozulunca geçmiş satırların özellikleri değişmemeli
-# ---------------------------------------------------------------------------
 @pytest.mark.parametrize("cut", ["2016-02-15", "2016-04-01", "2016-05-10"])
 def test_future_perturbation_does_not_change_features(daily, cut):
-    """t gününden itibaren TÜM ölçümler (hedef + hava + lights) rastgele değiştirilir.
-
-    t satırının tahmin anında mevcut özellikleri yalnızca t-1 ve öncesine bağlıysa
-    hiçbiri değişmemelidir. t+1 ve sonrası değişebilir (beklenen).
-    """
+    # cut gününden sonraki her şeyi rastgele değerlerle bozuyoruz;
+    # cut ve öncesindeki satırların özellikleri değişmemeli
     cut = pd.Timestamp(cut)
     rng = np.random.default_rng(C.RANDOM_STATE)
     num = daily.select_dtypes("number").columns.drop(["n_obs", "coverage"])
@@ -59,9 +50,7 @@ def test_future_perturbation_does_not_change_features(daily, cut):
     assert base.loc[cut, "wx_t_t_out_mean"] != pert.loc[cut, "wx_t_t_out_mean"]
 
 
-# ---------------------------------------------------------------------------
 # 2) Gecikmeli özellikler elle hesaplanan değerlerle birebir aynı olmalı
-# ---------------------------------------------------------------------------
 def test_lag_and_rolling_alignment(daily, feats):
     y = daily[Y]
     for t in feats.index[::10]:
@@ -90,9 +79,7 @@ def test_no_feature_equals_target(feats):
         assert abs(feats[col].corr(y)) < 0.99, col
 
 
-# ---------------------------------------------------------------------------
 # 3) Statik kontroller: negatif kaydırma yok, yasaklı kolonlar kullanılmıyor
-# ---------------------------------------------------------------------------
 def test_no_negative_shift_in_code():
     pattern = re.compile(r"\.shift\(\s*(periods\s*=\s*)?-")
     files = list((ROOT / "src").glob("*.py")) + list((ROOT / "notebooks").glob("*.ipynb"))
@@ -112,9 +99,7 @@ def test_feature_sets_are_clean():
         assert dd.at[col, "tahmin_aninda_mevcut"].startswith("Evet"), col
 
 
-# ---------------------------------------------------------------------------
 # 4) Kronolojik bölme
-# ---------------------------------------------------------------------------
 def test_chronological_split(feats):
     parts = chronological_split(feats)
     tr, va, te = parts["train"], parts["valid"], parts["test"]

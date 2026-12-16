@@ -1,26 +1,19 @@
-"""Rapor görselleri için ortak matplotlib stili ve kaydetme yardımcısı.
-
-Renkler doğrulanmış kategorik paletten sabit sırayla alınır (renk körlüğüne
-uygun komşu çiftler). Durum renkleri (kırmızı vb.) seri rengi olarak kullanılmaz.
-"""
+"""Grafikler için ortak stil, tüm notebook'larda aynı görünsün diye."""
 from __future__ import annotations
 
 import matplotlib.pyplot as plt
 
 from src import config as C
 
-# Kategorik slotlar (sabit sıra, döngüye sokulmaz)
 BLUE = "#257de0"
 ORANGE = "#f47230"
 AQUA = "#00b894"
 YELLOW = "#f2a600"
-# Nötrler
 TEXT = "#191919"
 TEXT_2 = "#666666"
 GRID = "#e6e6e6"
 NEUTRAL = "#b3b3b3"
-# Durum (yalnızca "dışlandı / kritik" işaretleri için, etiketle birlikte)
-CRITICAL = "#d03b3b"
+CRITICAL = "#d03b3b"  # dışlanan günler vb.
 
 
 def setup() -> None:
@@ -51,6 +44,5 @@ def setup() -> None:
 
 
 def save(fig, name: str) -> None:
-    """Görseli reports/figures/<name>.png olarak kaydeder."""
     C.FIGURES.mkdir(parents=True, exist_ok=True)
     fig.savefig(C.FIGURES / f"{name}.png")

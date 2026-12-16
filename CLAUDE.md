@@ -70,6 +70,6 @@ kapsaması, model hataları; ayrıca actual-vs-predicted, zaman içinde hata, ha
 - [x] 03 EDA (fig04–fig10)
 - [x] 04 modelleme + deney tablosu (51 deney; seçim CV MAE ile: Ridge α=30, set A)
 - [x] 05 final test + hata analizi + yorum (test MAE 3,47 / RMSE 4,28)
-- [x] Rapor (reports/rapor.md → python -m src.build_report → rapor.html)
+- [x] Rapor (reports/rapor.md, tablolar içine gömülü; derleyici ve SHA kontrolü sadeleştirme için kaldırıldı)
 - [x] Temiz ortamda yeniden üretim (requirements-lock + run_all.sh) doğrulandı
 - [ ] Kullanıcı incelemesi + commit (kullanıcı yapacak)

@@ -1,9 +1,4 @@
-"""Hata metrikleri ve hata özetleri.
-
-Hata tanımı: hata = tahmin − gerçek.
-  hata > 0 -> model fazla tahmin etti (yüksek tahmin)
-  hata < 0 -> model eksik tahmin etti (düşük tahmin)
-"""
+"""Metrikler. Hata = tahmin - gerçek (pozitif = fazla tahmin)."""
 from __future__ import annotations
 
 import numpy as np
@@ -19,22 +14,16 @@ def rmse(y, p) -> float:
 
 
 def wape(y, p) -> float:
-    """Ağırlıklı mutlak yüzde hata: Σ|hata| / Σ|gerçek| × 100.
-
-    MAPE'nin aksine her günü kendi değerine bölmez; düşük tüketimli günlerde
-    yüzdenin patlaması sorunu yoktur ve toplam enerji içindeki hata payı olarak okunur.
-    """
+    # MAPE yerine: düşük günlerde yüzde şişmiyor
     y = np.asarray(y)
     return float(np.sum(np.abs(np.asarray(p) - y)) / np.sum(np.abs(y)) * 100)
 
 
 def bias(y, p) -> float:
-    """Ortalama hata (tahmin − gerçek). Pozitif: sistematik fazla tahmin."""
     return float(np.mean(np.asarray(p) - np.asarray(y)))
 
 
 def improvement(model_err: float, baseline_err: float) -> float:
-    """Baseline'a göre yüzde iyileşme (pozitif = model daha iyi)."""
     return float((baseline_err - model_err) / baseline_err * 100)
 
 
@@ -61,7 +50,6 @@ def metrics(y, p, high_thr: float | None = None, low_thr: float | None = None) -
 
 
 def segment_summary(y: pd.Series, p: pd.Series, high_thr: float, low_thr: float) -> pd.DataFrame:
-    """Yüksek / normal / düşük tüketimli günler için ayrı hata özeti."""
     seg = pd.Series(np.where(y >= high_thr, "yüksek", np.where(y <= low_thr, "düşük", "normal")),
                     index=y.index)
     rows = {}

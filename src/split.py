@@ -1,4 +1,4 @@
-"""Kronolojik eğitim / doğrulama / final test bölmesi."""
+"""Tarihe göre train / valid / test bölmesi."""
 from __future__ import annotations
 
 import pandas as pd
@@ -11,7 +11,6 @@ def chronological_split(
     train_frac: float = C.TRAIN_FRAC,
     valid_frac: float = C.VALID_FRAC,
 ) -> dict[str, pd.DataFrame]:
-    """Tarihe göre sıralı tabloyu karıştırmadan üç ardışık parçaya böler."""
     if not df.index.is_monotonic_increasing:
         raise ValueError("Tablo tarihe göre artan sırada olmalı.")
     n = len(df)
@@ -25,7 +24,6 @@ def chronological_split(
 
 
 def split_summary(parts: dict[str, pd.DataFrame]) -> pd.DataFrame:
-    """Her parçanın gün sayısı, oranı ve tarih aralığı."""
     n = sum(len(p) for p in parts.values())
     rows = {
         name: {

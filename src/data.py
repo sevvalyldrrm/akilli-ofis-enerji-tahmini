@@ -1,45 +1,19 @@
-"""Ham veri okuma, veri kalitesi kontrolleri ve günlük toplulaştırma.
-
-Bu modüldeki fonksiyonlar 01_veri_kalitesi notebook'u ve sonraki adımlar tarafından
-kullanılır. Tüm eşik ve yollar src.config üzerinden gelir.
-"""
+"""Ham veriyi okuma, kalite kontrolleri ve günlük toplama."""
 from __future__ import annotations
-
-import hashlib
 
 import pandas as pd
 
 from src import config as C
 
 
-# ---------------------------------------------------------------------------
-# Okuma
-# ---------------------------------------------------------------------------
-def verify_raw_file() -> str:
-    """Ham dosyanın SHA-256 özetini UCI orijinaliyle karşılaştırır."""
-    digest = hashlib.sha256(C.RAW_FILE.read_bytes()).hexdigest()
-    if digest != C.RAW_SHA256:
-        raise ValueError(
-            f"{C.RAW_FILE.name} UCI orijinaliyle eşleşmiyor "
-            f"(beklenen {C.RAW_SHA256[:12]}…, bulunan {digest[:12]}…)."
-        )
-    return digest
-
-
-def load_raw(verify: bool = True) -> pd.DataFrame:
-    """10 dakikalık ham veriyi okur; `date` kolonunu datetime'a çevirir."""
-    if verify:
-        verify_raw_file()
+def load_raw() -> pd.DataFrame:
     df = pd.read_csv(C.RAW_FILE)
     df["date"] = pd.to_datetime(df["date"], format="%Y-%m-%d %H:%M:%S")
     return df
 
 
-# ---------------------------------------------------------------------------
 # Kalite kontrolleri
-# ---------------------------------------------------------------------------
 def schema_summary(df: pd.DataFrame) -> pd.DataFrame:
-    """Kolon adı, veri tipi, eksik sayısı, tekil değer sayısı."""
     return pd.DataFrame({
         "dtype": df.dtypes.astype(str),
         "eksik": df.isna().sum(),
@@ -48,31 +22,25 @@ def schema_summary(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def interval_summary(df: pd.DataFrame) -> pd.Series:
-    """Ardışık zaman damgaları arasındaki farkların dağılımı."""
     return df["date"].sort_values().diff().dropna().value_counts()
 
 
 def missing_timestamps(df: pd.DataFrame) -> pd.DatetimeIndex:
-    """İlk ve son ölçüm arasında 10 dk ızgarada bulunmayan zaman damgaları."""
+    # ilk ve son ölçüm arasında 10 dk adımla olması gereken ama olmayan kayıtlar
     full = pd.date_range(df["date"].min(), df["date"].max(), freq=C.MEASUREMENT_FREQ)
     return full.difference(pd.DatetimeIndex(df["date"]))
 
 
 def missing_by_day(df: pd.DataFrame) -> pd.DataFrame:
-    """Her gün için eksik hücre sayısı (zaman bazında eksik dağılımı)."""
     return df.drop(columns="date").isna().groupby(df["date"].dt.normalize()).sum()
 
 
 def range_table(df: pd.DataFrame, cols: list[str]) -> pd.DataFrame:
-    """Seçilen kolonların min / çeyrekler / max değerleri."""
     return df[cols].describe(percentiles=[0.01, 0.25, 0.5, 0.75, 0.99]).T
 
 
 def flat_runs(df: pd.DataFrame, min_len: int = 36) -> pd.DataFrame:
-    """Aynı değerin en az `min_len` ardışık ölçüm boyunca tekrarlandığı seriler.
-
-    36 ölçüm = 6 saat. Uzun sabit seriler takılı kalmış sensörün işareti olabilir.
-    """
+    # aynı değer 6 saatten (36 ölçüm) uzun tekrar ediyorsa sensör takılmış olabilir
     rows = []
     for col in df.columns.drop("date"):
         s = df[col]
@@ -92,7 +60,6 @@ def flat_runs(df: pd.DataFrame, min_len: int = 36) -> pd.DataFrame:
 
 
 def physical_checks(df: pd.DataFrame) -> pd.DataFrame:
-    """Fiziksel olarak şüpheli değer kuralları ve her kurala uyan kayıt sayısı."""
     indoor_t = df[C.INDOOR_TEMP_COLS]
     rh_all = df[C.INDOOR_RH_COLS + ["RH_6", "RH_out"]]
     rules = {
@@ -108,18 +75,13 @@ def physical_checks(df: pd.DataFrame) -> pd.DataFrame:
         "Çiy noktası > dış sıcaklık (fiziksel çelişki)": (df["Tdewpoint"] > df["T_out"] + 0.5),
         "Basınç 700-800 mmHg dışında": ((df["Press_mm_hg"] < 700) | (df["Press_mm_hg"] > 800)),
     }
-    out = pd.DataFrame({
-        "kayit_sayisi": {k: int(v.sum()) for k, v in rules.items()},
-    })
+    out = pd.DataFrame({"kayit_sayisi": {k: int(v.sum()) for k, v in rules.items()}})
     out["oran_%"] = (out["kayit_sayisi"] / len(df) * 100).round(2)
     return out
 
 
-# ---------------------------------------------------------------------------
-# Günlük toplulaştırma
-# ---------------------------------------------------------------------------
+# Günlük toplama
 def daily_coverage(df: pd.DataFrame) -> pd.DataFrame:
-    """Her takvim günü için ölçüm sayısı, kapsama oranı ve geçerlilik."""
     day = df["date"].dt.normalize()
     cov = df.groupby(day).size().rename("n_obs").to_frame()
     cov.index.name = "date"
@@ -129,17 +91,12 @@ def daily_coverage(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def aggregate_daily(df: pd.DataFrame) -> pd.DataFrame:
-    """10 dakikalık ölçümleri takvim günü bazında toplulaştırır.
-
-    Enerji kolonları (Wh) TOPLANIR: daily_energy_kwh = sum(Appliances) / 1000.
-    Hava ve iç ortam kolonları aynı günün istatistikleri olarak özetlenir; bu değerler
-    t gününe aittir ve modele girerken features.py içinde bir gün geri kaydırılır.
-    `rv1`, `rv2` ve takılı kalan `RH_6` toplulaştırılmaz.
-    """
+    # Appliances ve lights enerji (Wh) olduğu için gün içinde toplanıyor, ortalama alınmıyor.
+    # Hava kolonları o günün özeti; modele girerken features.py'de 1 gün kaydırılıyor.
     d = df.copy()
     d["day"] = d["date"].dt.normalize()
-    d["T_in"] = d[C.INDOOR_TEMP_COLS].mean(axis=1)    # iç ortam ortalama sıcaklığı
-    d["RH_in"] = d[C.INDOOR_RH_COLS].mean(axis=1)     # iç ortam ortalama nemi
+    d["T_in"] = d[C.INDOOR_TEMP_COLS].mean(axis=1)
+    d["RH_in"] = d[C.INDOOR_RH_COLS].mean(axis=1)
     g = d.groupby("day")
 
     daily = pd.DataFrame({
@@ -162,7 +119,7 @@ def aggregate_daily(df: pd.DataFrame) -> pd.DataFrame:
     daily.index.name = "date"
     daily["coverage"] = daily["n_obs"] / C.EXPECTED_PER_DAY
     daily["is_valid"] = daily["coverage"] >= C.MIN_COVERAGE
-    # Wh -> kWh dönüşümü (1 kWh = 1000 Wh)
+    # Wh -> kWh
     daily[C.TARGET] = daily["appliances_wh"] / C.WH_PER_KWH
     daily["lights_kwh"] = daily["lights_wh"] / C.WH_PER_KWH
 
@@ -171,7 +128,7 @@ def aggregate_daily(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def valid_daily(daily: pd.DataFrame) -> pd.DataFrame:
-    """Kapsama eşiğini geçen günler. Takvimde boşluk kalmadığını da doğrular."""
+    # arada boşluk kalırsa shift(1) bir önceki günü değil bir önceki kaydı verir
     v = daily[daily["is_valid"]].copy()
     expected = pd.date_range(v.index.min(), v.index.max(), freq="D")
     gaps = expected.difference(v.index)

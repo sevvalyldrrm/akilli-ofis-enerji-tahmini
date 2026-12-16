@@ -6,8 +6,8 @@ wind_mean_l1,0.119
 is_holiday,0.105
 t_out_max_l1,0.103
 month,0.091
-hdd_l1,-0.081
 t_out_mean_l1,0.081
+hdd_l1,-0.081
 rh_in_std_l1,0.08
 t_in_mean_l1,0.078
 lag_7,0.077

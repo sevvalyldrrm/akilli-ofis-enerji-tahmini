@@ -1,8 +1,4 @@
-"""Baseline'lar ve sklearn Pipeline tabanlı modeller.
 
-Ön işleme (imputation, ölçekleme, one-hot) Pipeline içindedir; `fit` yalnızca
-kendisine verilen (eğitim) verisinde öğrenir, doğrulama/test verisine sadece `transform` uygulanır.
-"""
 from __future__ import annotations
 
 import time
@@ -23,11 +19,8 @@ CATEGORICAL = ["dow"]
 BINARY = ["is_weekend", "is_holiday"]
 
 
-# ---------------------------------------------------------------------------
-# Baseline'lar: öğrenme yok, tahmin anında mevcut tek bir kolondan okunur
-# ---------------------------------------------------------------------------
 class ColumnBaseline:
-    """Tahmin = belirli bir özellik kolonu (örn. lag_1)."""
+    # tahmin = verilen kolon (örn. lag_1)
 
     def __init__(self, column: str):
         self.column = column
@@ -40,7 +33,6 @@ class ColumnBaseline:
 
 
 class TrainMeanBaseline:
-    """Tahmin = eğitim dönemi ortalaması (sabit)."""
 
     def fit(self, X, y):
         self.mean_ = float(np.mean(y))
@@ -58,9 +50,7 @@ BASELINES = {
 }
 
 
-# ---------------------------------------------------------------------------
 # Pipeline'lar
-# ---------------------------------------------------------------------------
 def _preprocessor(features: list[str], scale: bool) -> ColumnTransformer:
     cat = [c for c in features if c in CATEGORICAL]
     binary = [c for c in features if c in BINARY]
@@ -106,11 +96,8 @@ def ridge_coefficients(pipe: Pipeline) -> pd.Series:
 
 def cv_predictions(make, data: pd.DataFrame, features: list[str] | None,
                    n_splits: int = C.CV_SPLITS, test_size: int = C.CV_TEST_SIZE) -> pd.DataFrame:
-    """Genişleyen pencereli zaman serisi CV: her katta model yalnızca geçmiş günlerle eğitilir.
-
-    `make` her çağrıldığında yeni (fit edilmemiş) bir model döndürmelidir.
-    Dönen tablo: tarih, kat no, gerçek, tahmin.
-    """
+    # genişleyen pencere: her katta sadece önceki günlerle eğitim
+    # make() her seferinde yeni model döndürmeli
     tss = TimeSeriesSplit(n_splits=n_splits, test_size=test_size)
     out = []
     for k, (tr_idx, te_idx) in enumerate(tss.split(data)):
